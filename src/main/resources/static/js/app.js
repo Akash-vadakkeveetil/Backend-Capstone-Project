@@ -17,7 +17,7 @@
       else if (k === 'href' && !/^(#|\/)/.test(String(v))) continue; // only same-site links
       else el.setAttribute(k, v === true ? '' : v);
     }
-    for (const kid of kids.flat()) {
+    for (const kid of kids.flat(Infinity)) {
       if (kid === null || kid === undefined || kid === false) continue;
       el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
     }
