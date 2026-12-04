@@ -1,0 +1,38 @@
+# Capstone reference material (not part of the codebase)
+AI Specialist - Cloud FullStack - Capstone instructions.pptx.pptx
+Wireframe images/
+.bob/
+
+# Build output
+target/
+build/
+*.class
+*.jar
+*.war
+!.mvn/wrapper/maven-wrapper.jar
+
+# Secrets / local config
+.env
+.env.*
+*.pem
+*.key
+application-local.properties
+application-local.yml
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+.sts4/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
