@@ -4,6 +4,7 @@
   --ok: #24a148; --err: #fa4d56; --warn: #f1c21b;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { font-size: 15px; }
 body { margin: 0; background: var(--bg); color: var(--text);
   font-family: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif; line-height: 1.45; }

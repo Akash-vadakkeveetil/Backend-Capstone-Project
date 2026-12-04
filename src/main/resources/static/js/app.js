@@ -285,17 +285,19 @@
     const err = h('p', { class: 'err' });
     const sel = h('select', { id: 'addr', 'aria-label': 'Saved address' }, [h('option', { value: '', text: 'Enter a new address' }),
       addrs.map((a) => h('option', { value: a.id, selected: a.defaultAddress, text: `${a.firstName} ${a.lastName}, ${a.line1}, ${a.city} ${a.pin}` }))]);
+    const me = state.user;
     const f = {};
     const inp = (label, id, extra = {}, wide) => { const el = h('input', { id, ...extra }); f[id] = el; return h('div', { class: 'field' + (wide ? ' wide' : '') }, h('label', { for: id, text: label }), el); };
     const form = h('div', { class: 'form-grid' },
       inp('First Name', 'firstName', { maxlength: '100', autocomplete: 'given-name' }), inp('Last Name', 'lastName', { maxlength: '100', autocomplete: 'family-name' }),
       inp('Phone Number', 'phone', { maxlength: '20', autocomplete: 'tel' }),
       inp('Address', 'line1', { maxlength: '255', autocomplete: 'address-line1' }, true), inp('Address Line 2', 'line2', { maxlength: '255' }),
-      inp('City', 'city', { maxlength: '100' }), inp('State', 'state', { maxlength: '100' }), inp('Pin', 'pin', { maxlength: '6', inputmode: 'numeric', placeholder: '000000' }));
+      inp('City', 'city', { maxlength: '100' }), inp('State', 'state', { maxlength: '100' }), inp('Pin', 'pin', { maxlength: '6', inputmode: 'numeric', placeholder: '000000' }),
+      inp('E-mail', 'email', { type: 'email', maxlength: '255', autocomplete: 'email', value: me ? me.email : '' }, true),
+      inp('Country', 'country', { maxlength: '100', value: 'India' }));
     const coupon = h('input', { id: 'coupon', placeholder: 'Apply Coupon (try SAVE100)', maxlength: '40', 'aria-label': 'Coupon' });
     const points = h('input', { id: 'points', type: 'number', min: '0', value: '0', 'aria-label': 'Gift points to redeem' });
     const summary = h('div', {});
-    const me = state.user;
 
     const refreshQuote = async () => {
       err.textContent = '';
@@ -317,7 +319,7 @@
       try {
         let addressId = sel.value;
         if (!addressId) {
-          const body = {}; for (const k of ['firstName', 'lastName', 'phone', 'line1', 'line2', 'city', 'state', 'pin']) body[k] = f[k].value.trim() || null;
+          const body = {}; for (const k of ['firstName', 'lastName', 'email', 'phone', 'line1', 'line2', 'city', 'state', 'pin', 'country']) body[k] = f[k].value.trim() || null;
           body.defaultAddress = addrs.length === 0;
           addressId = (await api('POST', '/addresses', body)).id;
         }
