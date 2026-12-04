@@ -69,7 +69,13 @@ following the capstone workflow: wireframes -> data model -> OpenAPI spec -> Spr
 ## 8. Limitations / next steps
 - Payment gateway is simulated; wallet has no balance logic.
 - Logout is client-side (stateless tokens); the JWT secret changes per run if generated per session.
-- Not yet done: ICA test-case agent output, a Testcontainers integration test, CI.
+- Added: `ShoppingJourneyIntegrationTest` (Testcontainers + real PostgreSQL, full register-to-cancel journey),
+  a GitHub Actions workflow (`.github/workflows/ci.yml`: `mvnw verify` plus dependency review) and
+  `docs/TEST-CASES.md` (37 scenarios mapped to automated or manual coverage).
+  The integration test could not run on this machine (no container engine), so it is compiled but skipped here;
+  CI is where it is expected to run, which needs `RH_REGISTRY_USER` / `RH_REGISTRY_TOKEN` repository secrets.
+- Not done: test cases generated with the ICA agent itself (the ICA tool is not available in this environment).
+  `docs/TEST-CASES.md` was written by Bob and should be replaced or compared with ICA output.
 - Containerised: multi-stage `Dockerfile` on Red Hat OpenJDK 21 images, non-root UID 185, no baked-in secrets;
   run with `--read-only --cap-drop=ALL`. The image build itself has not been executed here (needs `registry.redhat.io` login and a container engine).
 

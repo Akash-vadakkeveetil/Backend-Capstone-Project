@@ -71,6 +71,9 @@ A dependency-free single-page frontend (`src/main/resources/static`: `index.html
 ```
 Unit tests cover pricing, coupons, gift points, the 48-hour cancellation rule and payment validation.
 
+`ShoppingJourneyIntegrationTest` runs the full purchase-and-cancel journey over HTTP against PostgreSQL via Testcontainers. It is skipped when no container engine is available (set `TEST_POSTGRES_IMAGE` to use another image). Scenarios are listed in [`docs/TEST-CASES.md`](docs/TEST-CASES.md). GitHub Actions (`.github/workflows/ci.yml`) runs `mvnw verify` on every push and pull request.
+
+
 ## Security notes
 
 - Secrets only via environment variables; the server binds to `127.0.0.1`.
