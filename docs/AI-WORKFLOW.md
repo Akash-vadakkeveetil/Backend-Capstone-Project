@@ -69,8 +69,9 @@ following the capstone workflow: wireframes -> data model -> OpenAPI spec -> Spr
 ## 8. Limitations / next steps
 - Payment gateway is simulated; wallet has no balance logic.
 - Logout is client-side (stateless tokens); the JWT secret changes per run if generated per session.
-- Not yet done: ICA test-case agent output, a Testcontainers integration test, Dockerfile/CI.
-- Deployability idea: Red Hat UBI minimal base image, non-root user, read-only filesystem.
+- Not yet done: ICA test-case agent output, a Testcontainers integration test, CI.
+- Containerised: multi-stage `Dockerfile` on Red Hat OpenJDK 21 images, non-root UID 185, no baked-in secrets;
+  run with `--read-only --cap-drop=ALL`. The image build itself has not been executed here (needs `registry.redhat.io` login and a container engine).
 
 ## 9. Git workflow
 - Branch `feature/api-implementation`, commit "Implement Spring Boot API for e-commerce", pull request to `main`.

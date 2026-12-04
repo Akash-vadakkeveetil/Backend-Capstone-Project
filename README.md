@@ -27,6 +27,18 @@ Backend for the **Bookworm** e-bookstore (browse, cart, checkout, payment, order
 
 Optional overrides: `DB_URL` (default `jdbc:postgresql://127.0.0.1:5432/bookworm`), `DB_USERNAME` (default `bookworm_app`).
 
+## Container
+
+The [`Dockerfile`](Dockerfile) builds on Red Hat OpenJDK 21 images (`registry.redhat.io`, log in first) and runs as non-root UID 185. No secrets are baked in:
+
+```powershell
+podman build -t bookworm-backend .
+podman run --rm --read-only --cap-drop=ALL -p 127.0.0.1:8080:8080 `
+  -e DB_URL=jdbc:postgresql://<db-host>:5432/bookworm -e DB_PASSWORD -e JWT_SECRET `
+  -e SERVER_ADDRESS=<container-internal-ip> bookworm-backend
+```
+`SERVER_ADDRESS` defaults to `127.0.0.1`; set it to the container's specific internal IP, never `0.0.0.0`.
+
 ## Web UI
 
 A dependency-free single-page frontend (`src/main/resources/static`: `index.html`, `css/app.css`, `js/app.js`) is served by the same app. After starting the backend, open `http://127.0.0.1:8080/`. It talks to the REST API above and runs under a strict Content-Security-Policy (`script-src 'self'`, no inline scripts or styles).
