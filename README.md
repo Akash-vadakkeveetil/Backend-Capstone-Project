@@ -27,6 +27,10 @@ Backend for the **Bookworm** e-bookstore (browse, cart, checkout, payment, order
 
 Optional overrides: `DB_URL` (default `jdbc:postgresql://127.0.0.1:5432/bookworm`), `DB_USERNAME` (default `bookworm_app`).
 
+## Web UI
+
+A dependency-free single-page frontend (`src/main/resources/static`: `index.html`, `css/app.css`, `js/app.js`) is served by the same app. After starting the backend, open `http://127.0.0.1:8080/`. It talks to the REST API above and runs under a strict Content-Security-Policy (`script-src 'self'`, no inline scripts or styles).
+
 ## Main endpoints
 
 | Area | Endpoints |
