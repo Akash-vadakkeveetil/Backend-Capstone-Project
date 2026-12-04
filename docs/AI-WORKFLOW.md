@@ -76,8 +76,5 @@ following the capstone workflow: wireframes -> data model -> OpenAPI spec -> Spr
   CI is where it is expected to run, which needs `RH_REGISTRY_USER` / `RH_REGISTRY_TOKEN` repository secrets.
 - Not done: test cases generated with the ICA agent itself (the ICA tool is not available in this environment).
   `docs/TEST-CASES.md` was written by Bob and should be replaced or compared with ICA output.
-- Containerised: multi-stage `Dockerfile` on Red Hat OpenJDK 21 images, non-root UID 185, no baked-in secrets;
-  run with `--read-only --cap-drop=ALL`. The image build itself has not been executed here (needs `registry.redhat.io` login and a container engine).
-
 ## 9. Git workflow
 - Branch `feature/api-implementation`, commit "Implement Spring Boot API for e-commerce", pull request to `main`.
