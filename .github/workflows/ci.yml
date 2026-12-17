@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      # The integration test starts a Red Hat PostgreSQL image through Testcontainers.
+      # Add RH_REGISTRY_USER / RH_REGISTRY_TOKEN as repository secrets (registry service account).
+      - name: Log in to registry.redhat.io
+        env:
+          RH_REGISTRY_USER: ${{ secrets.RH_REGISTRY_USER }}
+          RH_REGISTRY_TOKEN: ${{ secrets.RH_REGISTRY_TOKEN }}
+        run: echo "$RH_REGISTRY_TOKEN" | docker login registry.redhat.io -u "$RH_REGISTRY_USER" --password-stdin
+
+      - name: Build and test (unit + integration)
+        run: ./mvnw -B -ntp verify
+
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
